@@ -5,9 +5,8 @@ name: kurth test APK
 # shrunk, not debuggable) signed with the debug key, so it is small and runs
 # like the real thing. No release secrets needed.
 #
-# Only the arm64-v8a and armeabi-v7a APKs are uploaded. The build also makes a
-# universal and an x86_64 APK; uploading all four is what made the first
-# artifact 340 MB.
+# One APK for every phone: it carries both the 64-bit (arm64-v8a) and the
+# 32-bit (armeabi-v7a) native libraries.
 
 on:
   push:
@@ -20,7 +19,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build prod benchmark APKs
+    name: Build prod benchmark APK
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -54,34 +53,43 @@ jobs:
 
       - run: chmod +x gradlew
 
-      - name: Build the prod benchmark APKs
-        run: ./gradlew :app:assembleProdBenchmark
+      - name: Build the prod benchmark APK
+        run: |
+          set -o pipefail
+          ./gradlew :app:assembleProdBenchmark 2>&1 | tee build.log
 
-      - name: Pick the APKs and report their sizes
+      # The compiler's complaints, pulled out of the log and put on the run's
+      # summary, so a failed build can be read without opening the whole log.
+      - name: Report build errors
+        if: failure()
+        run: |
+          msg=$(grep -E '^e: |error:|What went wrong|Execution failed' -A2 build.log | head -80 \
+            | sed 's/%/%25/g' | sed ':a;N;$!ba;s/\n/%0A/g')
+          echo "::error title=Build errors::$msg"
+
+      - name: Pick the APK and report its size
         run: |
           out=app/build/outputs/apk/prod/benchmark
           ls -l "$out"/*.apk
           mkdir -p dist
-          cp "$out"/*arm64-v8a*.apk "$out"/*armeabi-v7a*.apk dist/
+          cp "$out"/*.apk dist/kurth-test.apk
           {
-            echo "APK sizes (MB):"
+            echo "APK size (MB):"
             ls -l dist/*.apk | awk '{printf "%.1f  %s\n", $5/1048576, $9}'
-            for f in dist/*arm64-v8a*.apk; do
-              echo
-              echo "Largest parts of $(basename "$f") (compressed MB):"
-              unzip -lv "$f" | awk 'NR>3 && NF>=8 {printf "%.2f  %s\n", $3/1048576, $8}' | sort -rn | head -15
-            done
+            echo
+            echo "Largest parts (compressed MB):"
+            unzip -lv dist/kurth-test.apk | awk 'NR>3 && NF>=8 {printf "%.2f  %s\n", $3/1048576, $8}' | sort -rn | head -15
           } > report.txt
           cat report.txt
           { echo '```'; cat report.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           msg=$(sed ':a;N;$!ba;s/\n/%0A/g' report.txt)
           echo "::notice title=APK sizes::$msg"
 
-      - name: Upload the APKs
+      - name: Upload the APK
         uses: actions/upload-artifact@v4
         with:
           name: kurth-test-apk
-          path: dist/*.apk
+          path: dist/kurth-test.apk
           retention-days: 14
           compression-level: 0
           if-no-files-found: error
