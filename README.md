@@ -84,7 +84,7 @@ A fork of [BitChord](https://github.com/kushagrasinghx/BitChord) by Kushagra Sin
 
 <a href="https://github.com/kyokyox/kurth-music/releases" target="_blank" rel="noopener noreferrer"><img src="https://cdn.jsdelivr.net/gh/JMcrafter26/badges@main/src/assets/supported/android/cozy.svg" alt="Download for Android" height="55"/></a>
 
-kurth is still in testing. Test builds come from the **kurth debug APK** workflow on the [Actions](https://github.com/kyokyox/kurth-music/actions) page, and signed APKs will be published on the [Releases](https://github.com/kyokyox/kurth-music/releases) page. Sideloading requires enabling "Install unknown apps" for whichever app you download it with.
+kurth is still in testing. Test builds come from the **kurth test APK** workflow on the [Actions](https://github.com/kyokyox/kurth-music/actions) page, and signed APKs will be published on the [Releases](https://github.com/kyokyox/kurth-music/releases) page. Sideloading requires enabling "Install unknown apps" for whichever app you download it with.
 
 </div>
 
