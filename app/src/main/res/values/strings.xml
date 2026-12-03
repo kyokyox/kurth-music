@@ -1498,4 +1498,8 @@
     <string name="replay_year_summary_minutes">Minutes listened</string>
     <string name="replay_year_mute">Mute the story</string>
     <string name="replay_year_unmute">Unmute the story</string>
+    <string name="app_style">Style</string>
+    <string name="app_style_subtitle">Pixel turns blur and glass off.</string>
+    <string name="style_apple">Apple</string>
+    <string name="style_pixel">Pixel</string>
 </resources>

@@ -19,6 +19,7 @@ import com.music.bitchord.playback.AutoMixVisualFeed
 import com.music.bitchord.playback.EqLayout
 import com.music.bitchord.playback.EqualizerPreset
 import com.music.bitchord.ui.player.AutoMixArtworkPreferences
+import com.music.bitchord.ui.theme.AppStyleState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
@@ -138,6 +139,15 @@ enum class ThemeMode(val label: String) {
  * app shipped with before that, every weight its own and spaced tight.
  */
 enum class AppFont { DEFAULT, LEGACY }
+
+/**
+ * The look of the whole app, apart from light or dark.
+ *
+ * [APPLE] is the smooth, rounded, glassy style. [PIXEL] is a modern take on
+ * pixel art: stepped corners, a pixel face for headings, hard borders and flat
+ * fills with no blur. Either one can be light or dark ([ThemeMode]).
+ */
+enum class AppStyle { APPLE, PIXEL }
 
 /**
  * Which of the equaliser's two tabs is driving the sound.
@@ -446,6 +456,7 @@ object AppSettings {
     val playbackSpeed = MutableStateFlow(1.0f)
     val themeMode = MutableStateFlow(ThemeMode.DARK)
     val appFont = MutableStateFlow(AppFont.DEFAULT)
+    val appStyle = MutableStateFlow(AppStyle.APPLE)
 
     /** Keep playing similar music once the queue runs out. */
     val autoplay = MutableStateFlow(true)
@@ -1102,6 +1113,11 @@ object AppSettings {
         appFont.value = runCatching {
             AppFont.valueOf(prefs.getString(KEY_APP_FONT, null) ?: AppFont.DEFAULT.name)
         }.getOrDefault(AppFont.DEFAULT)
+        appStyle.value = runCatching {
+            AppStyle.valueOf(prefs.getString(KEY_APP_STYLE, null) ?: AppStyle.APPLE.name)
+        }.getOrDefault(AppStyle.APPLE)
+        // Set before the first frame so shapes are cut the right way from the start.
+        AppStyleState.pixel = appStyle.value == AppStyle.PIXEL
         autoplay.value = prefs.getBoolean(KEY_AUTOPLAY, true)
         shuffleEnabled.value = prefs.getBoolean(KEY_SHUFFLE_ENABLED, false)
         repeatMode.value = prefs.getInt(KEY_REPEAT_MODE, Player.REPEAT_MODE_OFF)
@@ -1549,6 +1565,29 @@ object AppSettings {
     fun setAppFont(value: AppFont) {
         appFont.value = value
         prefs.edit().putString(KEY_APP_FONT, value.name).apply()
+    }
+
+    /**
+     * Pixel is a flat style, so choosing it also turns blur and glass off; what
+     * was on is remembered and handed back when Apple is chosen again.
+     */
+    fun setAppStyle(value: AppStyle) {
+        val previous = appStyle.value
+        if (previous == value) return
+        appStyle.value = value
+        AppStyleState.pixel = value == AppStyle.PIXEL
+        prefs.edit().putString(KEY_APP_STYLE, value.name).apply()
+        if (value == AppStyle.PIXEL) {
+            prefs.edit()
+                .putBoolean(KEY_STYLE_SAVED_BLUR, reduceDynamicBlur.value)
+                .putBoolean(KEY_STYLE_SAVED_GLASS, liquidGlass.value)
+                .apply()
+            setReduceDynamicBlur(true)
+            setLiquidGlass(false)
+        } else if (previous == AppStyle.PIXEL) {
+            setReduceDynamicBlur(prefs.getBoolean(KEY_STYLE_SAVED_BLUR, false))
+            setLiquidGlass(prefs.getBoolean(KEY_STYLE_SAVED_GLASS, false))
+        }
     }
 
     fun setReduceAnimation(value: Boolean) {
@@ -2442,6 +2481,9 @@ object AppSettings {
     private const val KEY_SPEED = "playback_speed"
     private const val KEY_THEME = "theme_mode"
     private const val KEY_APP_FONT = "app_font"
+    private const val KEY_APP_STYLE = "app_style"
+    private const val KEY_STYLE_SAVED_BLUR = "app_style_saved_blur"
+    private const val KEY_STYLE_SAVED_GLASS = "app_style_saved_glass"
     private const val KEY_AUTOPLAY = "autoplay"
     private const val KEY_SHUFFLE_ENABLED = "shuffle_enabled"
     private const val KEY_REPEAT_MODE = "repeat_mode"

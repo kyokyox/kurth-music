@@ -2,7 +2,9 @@ package com.music.bitchord.ui.screens
 
 import com.music.bitchord.ui.icons.SfIcons
 import com.music.bitchord.wear.WatchInstaller
+import android.app.Activity
 import android.content.Context
+import android.content.ContextWrapper
 import androidx.annotation.StringRes
 import android.content.Intent
 import android.media.AudioFormat
@@ -31,8 +33,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
+import com.music.bitchord.ui.theme.CircleShape
+import com.music.bitchord.ui.theme.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.ScrollState
 import androidx.compose.material.icons.Icons
@@ -45,6 +47,7 @@ import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.BlurOff
 import androidx.compose.material.icons.rounded.BlurOn
 import androidx.compose.material.icons.rounded.Brightness4
+import androidx.compose.material.icons.rounded.Palette
 import androidx.compose.material.icons.rounded.Cached
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ChevronRight
@@ -172,6 +175,7 @@ import com.music.bitchord.data.settings.AudioQuality
 import com.music.bitchord.data.settings.DownloadQuality
 import com.music.bitchord.data.settings.ThemeMode
 import com.music.bitchord.data.settings.AppFont
+import com.music.bitchord.data.settings.AppStyle
 import com.music.bitchord.data.settings.PlayerTheme
 import com.music.bitchord.data.stats.Backup
 import com.music.bitchord.playback.AudioCache
@@ -272,6 +276,7 @@ fun SettingsScreen(
     val translationLanguage by AppSettings.translationLanguage.collectAsStateWithLifecycle()
     val theme by AppSettings.themeMode.collectAsStateWithLifecycle()
     val appFont by AppSettings.appFont.collectAsStateWithLifecycle()
+    val appStyle by AppSettings.appStyle.collectAsStateWithLifecycle()
     val sessionId by AppSettings.audioSessionId.collectAsStateWithLifecycle()
     val outputPcmMode by AppSettings.outputPcmMode.collectAsStateWithLifecycle()
     val preferUsbDac by AppSettings.preferUsbDac.collectAsStateWithLifecycle()
@@ -1123,6 +1128,25 @@ fun SettingsScreen(
                     options = ThemeMode.entries.map { it.localizedLabel() },
                     selectedIndex = ThemeMode.entries.indexOf(theme),
                     onSelect = { AppSettings.setThemeMode(ThemeMode.entries[it]) },
+                    modifier = Modifier.padding(start = ROW_INSET, end = ROW_INSET, bottom = 14.dp),
+                )
+            }
+            val styleTitle = stringResource(R.string.app_style)
+            row(styleTitle, "style", "look", "pixel", "apple", "theme") {
+                SettingsRow(
+                    icon = Icons.Rounded.Palette,
+                    title = styleTitle,
+                    subtitle = stringResource(R.string.app_style_subtitle),
+                )
+                SegmentedControl(
+                    options = AppStyle.entries.map { it.localizedLabel() },
+                    selectedIndex = AppStyle.entries.indexOf(appStyle),
+                    onSelect = {
+                        AppSettings.setAppStyle(AppStyle.entries[it])
+                        // Shapes are cut once per layer, so the screen is rebuilt for
+                        // the new style rather than patched in place.
+                        context.findHostActivity()?.recreate()
+                    },
                     modifier = Modifier.padding(start = ROW_INSET, end = ROW_INSET, bottom = 14.dp),
                 )
             }
@@ -2247,6 +2271,20 @@ private fun DownloadQuality.localizedLabel(): String = stringResource(
         DownloadQuality.LOSSLESS -> R.string.lossless
     },
 )
+
+@Composable
+private fun AppStyle.localizedLabel(): String = stringResource(
+    when (this) {
+        AppStyle.APPLE -> R.string.style_apple
+        AppStyle.PIXEL -> R.string.style_pixel
+    },
+)
+
+private tailrec fun Context.findHostActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findHostActivity()
+    else -> null
+}
 
 @Composable
 private fun ThemeMode.localizedLabel(): String = stringResource(

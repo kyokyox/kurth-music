@@ -3,21 +3,26 @@ package com.music.bitchord.ui.theme
 import android.app.Activity
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.material3.Typography
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.music.bitchord.R
 import com.music.bitchord.data.settings.AppFont
+import com.music.bitchord.data.settings.AppStyle
 
 // Apple Music's signature red. No longer the primary accent, but kept for the
 // spots (Replay's rank badge) that want that specific red regardless of theme.
@@ -45,6 +50,38 @@ private val LightColors = lightColorScheme(
     surfaceVariant = Color(0xFFF2F2F7),
     onSurfaceVariant = Color(0xFF6E6E73),
     outline = Color(0xFFE5E5EA),
+)
+
+// The Pixel style's palette: deep navy and violet from the app icon, periwinkle as
+// the accent, and outlines strong enough to draw the hard borders the style uses.
+private val PixelDarkColors = darkColorScheme(
+    primary = Color(0xFF8C9EFF),
+    onPrimary = Color(0xFF0B0A1F),
+    secondary = Color(0xFFB794FF),
+    onSecondary = Color(0xFF0B0A1F),
+    background = Color(0xFF0B0A1F),
+    onBackground = Color(0xFFF2F1FF),
+    surface = Color(0xFF13122B),
+    onSurface = Color(0xFFF2F1FF),
+    surfaceVariant = Color(0xFF1D1B40),
+    onSurfaceVariant = Color(0xFF9C9BD0),
+    outline = Color(0xFF3A3870),
+    outlineVariant = Color(0xFF2A2858),
+)
+
+private val PixelLightColors = lightColorScheme(
+    primary = Color(0xFF3F4BE8),
+    onPrimary = Color.White,
+    secondary = Color(0xFF7B4DEB),
+    onSecondary = Color.White,
+    background = Color(0xFFF3F4FF),
+    onBackground = Color(0xFF14143A),
+    surface = Color.White,
+    onSurface = Color(0xFF14143A),
+    surfaceVariant = Color(0xFFE6E8FF),
+    onSurfaceVariant = Color(0xFF55589A),
+    outline = Color(0xFF9AA0E8),
+    outlineVariant = Color(0xFFC9CCF6),
 )
 
 /**
@@ -141,18 +178,77 @@ private fun Typography.withFamily(family: FontFamily) = Typography(
     labelSmall = labelSmall.copy(fontFamily = family),
 )
 
+/**
+ * The Pixel style's face for headings and big numbers: Pixelify Sans (SIL OFL
+ * 1.1, see licenses/PixelifySans-OFL.txt), a pixel face that stays readable.
+ * Heavy is drawn Bold; there is nothing heavier bundled.
+ */
+private val PixelHeadingFamily = FontFamily(
+    Font(R.font.kurth_pixel_regular, FontWeight.W400),
+    Font(R.font.kurth_pixel_medium, FontWeight.W500),
+    Font(R.font.kurth_pixel_semibold, FontWeight.W600),
+    Font(R.font.kurth_pixel_bold, FontWeight.W700),
+    Font(R.font.kurth_pixel_bold, FontWeight.W800),
+)
+
+/**
+ * Sets the large styles (display, headline and the 20sp title) in the pixel face
+ * and leaves everything smaller in Inter, so lists and long text stay easy to
+ * read. The pixel face is spaced by its own metrics, hence no tracking.
+ */
+private fun Typography.pixelHeadings(): Typography {
+    fun TextStyle.pixel(weight: FontWeight) =
+        copy(fontFamily = PixelHeadingFamily, fontWeight = weight, letterSpacing = 0.sp)
+    return copy(
+        displayLarge = displayLarge.pixel(FontWeight.W700),
+        displayMedium = displayMedium.pixel(FontWeight.W700),
+        displaySmall = displaySmall.pixel(FontWeight.W700),
+        headlineLarge = headlineLarge.pixel(FontWeight.W700),
+        headlineMedium = headlineMedium.pixel(FontWeight.W600),
+        headlineSmall = headlineSmall.pixel(FontWeight.W600),
+        titleLarge = titleLarge.pixel(FontWeight.W600),
+    )
+}
+
+/**
+ * Material's own corner sizes, cut from the styled shapes so a component that
+ * falls back on the theme's shape follows the style too. In the Apple style
+ * these are the same sizes Material ships.
+ */
+private val AppShapes = Shapes(
+    extraSmall = RoundedCornerShape(4.dp),
+    small = RoundedCornerShape(8.dp),
+    medium = RoundedCornerShape(12.dp),
+    large = RoundedCornerShape(16.dp),
+    extraLarge = RoundedCornerShape(28.dp),
+)
+
 @Composable
 fun BitChordTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     font: AppFont = AppFont.DEFAULT,
+    style: AppStyle = AppStyle.APPLE,
     content: @Composable () -> Unit,
 ) {
-    MaterialTheme(
-        colorScheme = if (darkTheme) DarkColors else LightColors,
-        typography = when (font) {
+    val pixel = style == AppStyle.PIXEL
+    // Sizes the pixel cell the styled shapes are cut from.
+    AppStyleState.density = LocalDensity.current.density
+    val typography = remember(font, pixel) {
+        val base = when (font) {
             AppFont.DEFAULT -> BitChordTypography
             AppFont.LEGACY -> LegacyTypography
+        }
+        if (pixel) base.pixelHeadings() else base
+    }
+    MaterialTheme(
+        colorScheme = when {
+            pixel && darkTheme -> PixelDarkColors
+            pixel -> PixelLightColors
+            darkTheme -> DarkColors
+            else -> LightColors
         },
+        typography = typography,
+        shapes = AppShapes,
         content = content,
     )
 }

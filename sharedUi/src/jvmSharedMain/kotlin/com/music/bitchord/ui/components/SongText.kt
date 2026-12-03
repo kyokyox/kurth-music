@@ -37,13 +37,19 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.ui.graphics.fadingEdges
+import com.music.bitchord.ui.theme.AppStyleState
 
 fun Modifier.thumbnailBorder(shape: Shape): Modifier = composed {
-    this.border(
-        width = 1.dp,
-        color = if (isSystemInDarkTheme()) Color.White.copy(alpha = 0.15f) else Color.Black.copy(alpha = 0.15f),
-        shape = shape
-    )
+    if (AppStyleState.pixel) {
+        // Pixel style: a hard two-dp line in the theme's outline colour.
+        this.border(width = 2.dp, color = MaterialTheme.colorScheme.outline, shape = shape)
+    } else {
+        this.border(
+            width = 1.dp,
+            color = if (isSystemInDarkTheme()) Color.White.copy(alpha = 0.15f) else Color.Black.copy(alpha = 0.15f),
+            shape = shape
+        )
+    }
 }
 
 /**
