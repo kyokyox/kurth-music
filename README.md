@@ -115,6 +115,7 @@ If you like kurth, please also take a look at, and star, the [original project](
 **Changes in this fork** (started 2 December 2026):
 - Renamed to **kurth**, with application ID `com.my.kurth`.
 - New app icon.
+- Typeface changed from SF Pro to [Inter](https://rsms.me/inter/) (SIL OFL 1.1, see [licenses/Inter-OFL.txt](licenses/Inter-OFL.txt)), which also makes the app about 9 MB smaller.
 
 ---
 

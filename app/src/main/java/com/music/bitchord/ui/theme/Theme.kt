@@ -64,12 +64,15 @@ private val LightColors = lightColorScheme(
  * Compose synthesises nothing, so a weight outside these falls back to the
  * nearest one listed.
  */
+// kurth bundles Inter (SIL OFL 1.1, see licenses/Inter-OFL.txt) as kurth_sans_*.
+// The SFProDisplay names and the spacing below were set up for SF Pro Display and
+// are kept so no call site changes; check text widths when tuning.
 val SFProDisplay = FontFamily(
-    Font(R.font.sf_pro_display_regular, FontWeight.W400),
-    Font(R.font.sf_pro_display_regular, FontWeight.W500),
-    Font(R.font.sf_pro_display_medium, FontWeight.W600),
-    Font(R.font.sf_pro_display_semibold, FontWeight.W700),
-    Font(R.font.sf_pro_display_bold, FontWeight.W800),
+    Font(R.font.kurth_sans_regular, FontWeight.W400),
+    Font(R.font.kurth_sans_regular, FontWeight.W500),
+    Font(R.font.kurth_sans_medium, FontWeight.W600),
+    Font(R.font.kurth_sans_semibold, FontWeight.W700),
+    Font(R.font.kurth_sans_bold, FontWeight.W800),
 )
 
 /*
@@ -99,11 +102,11 @@ private val BitChordTypography = Typography(
  * [AppFont.LEGACY].
  */
 val SFProDisplayLegacy = FontFamily(
-    Font(R.font.sf_pro_display_regular, FontWeight.W400),
-    Font(R.font.sf_pro_display_medium, FontWeight.W500),
-    Font(R.font.sf_pro_display_semibold, FontWeight.W600),
-    Font(R.font.sf_pro_display_bold, FontWeight.W700),
-    Font(R.font.sf_pro_display_heavy, FontWeight.W800),
+    Font(R.font.kurth_sans_regular, FontWeight.W400),
+    Font(R.font.kurth_sans_medium, FontWeight.W500),
+    Font(R.font.kurth_sans_semibold, FontWeight.W600),
+    Font(R.font.kurth_sans_bold, FontWeight.W700),
+    Font(R.font.kurth_sans_heavy, FontWeight.W800),
 )
 
 // Heavy, tight typography — the original scale [AppFont.LEGACY] restores.
