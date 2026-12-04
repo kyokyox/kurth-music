@@ -1530,4 +1530,8 @@
     <string name="replay_year_summary_minutes">Số phút đã nghe</string>
     <string name="replay_year_mute">Tắt tiếng câu chuyện</string>
     <string name="replay_year_unmute">Bật tiếng câu chuyện</string>
+    <string name="app_style">Kiểu</string>
+    <string name="app_style_subtitle">Pixel tắt làm mờ và kính.</string>
+    <string name="style_apple">Apple</string>
+    <string name="style_pixel">Pixel</string>
 </resources>

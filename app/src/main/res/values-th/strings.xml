@@ -1596,4 +1596,8 @@
     <string name="replay_year_summary_minutes">จำนวนนาทีที่ฟัง</string>
     <string name="replay_year_mute">ปิดเสียงสตอรี่</string>
     <string name="replay_year_unmute">เปิดเสียงสตอรี่</string>
+    <string name="app_style">สไตล์</string>
+    <string name="app_style_subtitle">พิกเซลจะปิดการเบลอและกระจก</string>
+    <string name="style_apple">Apple</string>
+    <string name="style_pixel">Pixel</string>
 </resources>

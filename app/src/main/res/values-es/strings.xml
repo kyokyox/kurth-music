@@ -1596,4 +1596,8 @@
     <string name="replay_year_summary_minutes">Minutos escuchados</string>
     <string name="replay_year_mute">Silenciar la historia</string>
     <string name="replay_year_unmute">Activar el sonido de la historia</string>
+    <string name="app_style">Estilo</string>
+    <string name="app_style_subtitle">Pixel desactiva el desenfoque y el cristal.</string>
+    <string name="style_apple">Apple</string>
+    <string name="style_pixel">Pixel</string>
 </resources>

@@ -1619,4 +1619,8 @@
     <string name="replay_year_summary_minutes">सुने गए मिनट</string>
     <string name="replay_year_mute">स्टोरी म्यूट करें</string>
     <string name="replay_year_unmute">स्टोरी अनम्यूट करें</string>
+    <string name="app_style">शैली</string>
+    <string name="app_style_subtitle">पिक्सेल ब्लर और ग्लास बंद कर देता है।</string>
+    <string name="style_apple">Apple</string>
+    <string name="style_pixel">Pixel</string>
 </resources>

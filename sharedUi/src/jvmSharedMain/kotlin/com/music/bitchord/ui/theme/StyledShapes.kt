@@ -38,7 +38,7 @@ object AppStyleState {
 private const val PIXEL_CELL_DP = 3f
 
 /** The most cells a single corner is stepped over. */
-private const val PIXEL_MAX_STEPS = 5
+private const val PIXEL_MAX_STEPS = 6
 
 /**
  * A rounded rectangle that becomes a stepped, pixel-cut one while

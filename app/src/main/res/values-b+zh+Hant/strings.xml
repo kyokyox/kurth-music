@@ -1590,4 +1590,8 @@
     <string name="replay_year_summary_minutes">收聽分鐘數</string>
     <string name="replay_year_mute">將故事靜音</string>
     <string name="replay_year_unmute">取消故事靜音</string>
+    <string name="app_style">風格</string>
+    <string name="app_style_subtitle">像素風格會關閉模糊與玻璃效果。</string>
+    <string name="style_apple">Apple</string>
+    <string name="style_pixel">Pixel</string>
 </resources>

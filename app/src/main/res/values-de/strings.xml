@@ -1619,4 +1619,8 @@
     <string name="replay_year_summary_minutes">Gehörte Minuten</string>
     <string name="replay_year_mute">Story stummschalten</string>
     <string name="replay_year_unmute">Story-Ton einschalten</string>
+    <string name="app_style">Stil</string>
+    <string name="app_style_subtitle">Pixel schaltet Unschärfe und Glas aus.</string>
+    <string name="style_apple">Apple</string>
+    <string name="style_pixel">Pixel</string>
 </resources>

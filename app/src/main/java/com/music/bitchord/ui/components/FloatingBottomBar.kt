@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import com.music.bitchord.ui.theme.AppStyleState
 import com.music.bitchord.ui.theme.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -267,7 +268,11 @@ fun FloatingBottomBar(
                     )
                 },
             )
-            .border(GLASS_EDGE_WIDTH, GLASS_EDGE_COLOR, pillShape)
+            .border(
+                if (AppStyleState.pixel) 2.dp else GLASS_EDGE_WIDTH,
+                if (AppStyleState.pixel) MaterialTheme.colorScheme.outline else GLASS_EDGE_COLOR,
+                pillShape,
+            )
             .padding(horizontal = PILL_INSET, vertical = PILL_INSET),
     ) {
         if (tabWidthPx > 0f) {

@@ -1629,4 +1629,8 @@
     <string name="replay_year_summary_minutes">דקות האזנה</string>
     <string name="replay_year_mute">השתקת הסיפור</string>
     <string name="replay_year_unmute">ביטול השתקת הסיפור</string>
+    <string name="app_style">סגנון</string>
+    <string name="app_style_subtitle">פיקסל מכבה טשטוש וזכוכית.</string>
+    <string name="style_apple">Apple</string>
+    <string name="style_pixel">Pixel</string>
 </resources>
