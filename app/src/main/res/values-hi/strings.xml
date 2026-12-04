@@ -1623,4 +1623,5 @@
     <string name="app_style_subtitle">पिक्सेल ब्लर और ग्लास बंद कर देता है।</string>
     <string name="style_apple">Apple</string>
     <string name="style_pixel">Pixel</string>
+    <string name="tile_mini_player">Mini player</string>
 </resources>

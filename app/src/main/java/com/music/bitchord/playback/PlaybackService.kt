@@ -976,6 +976,7 @@ class PlaybackService : MediaLibraryService() {
     private val sessionSongHistory = mutableListOf<Song>()
 
     private var serviceLyricsJob: Job? = null
+    private var overlayHost: com.music.bitchord.overlay.OverlayHost? = null
     private var serviceLyrics: List<LyricLine>? = null
     private var lastPublishedSubtitle: String? = null
     private var lyricsTickerJob: Job? = null
@@ -2026,6 +2027,22 @@ class PlaybackService : MediaLibraryService() {
         // whose queue is already restored.
         CastController.ensureStarted(this)
         CastController.attach(castPlayback)
+
+        // Floating Dynamic Island and mini player; follows this service's life.
+        overlayHost = com.music.bitchord.overlay.OverlayHost(
+            context = this,
+            player = facade,
+            lyricLine = { currentOverlayLyric() },
+        ).also { it.start() }
+    }
+
+    /** The synced line being sung now, for the floating island; null when there is none. */
+    private fun currentOverlayLyric(): String? {
+        val lines = serviceLyrics ?: return null
+        if (lines.isEmpty() || !AppSettings.syncedLyrics.value) return null
+        val pos = crossfade?.loopPositionMs() ?: player?.currentPosition ?: return null
+        val line = lines.getOrNull(lines.indexOfLast { it.timeMs <= pos }) ?: return null
+        return line.text.takeIf { !line.isGap && it.isNotBlank() }
     }
 
     /**
@@ -8656,6 +8673,8 @@ class PlaybackService : MediaLibraryService() {
 
 
     override fun onDestroy() {
+        overlayHost?.stop()
+        overlayHost = null
         crossfade?.cancelAutoMixVisual()
         invalidateQueueUndo()
         queueUndoRestoreBatch = null

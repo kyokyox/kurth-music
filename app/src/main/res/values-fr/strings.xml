@@ -1629,4 +1629,5 @@
     <string name="app_style_subtitle">Pixel désactive le flou et le verre.</string>
     <string name="style_apple">Apple</string>
     <string name="style_pixel">Pixel</string>
+    <string name="tile_mini_player">Mini player</string>
 </resources>

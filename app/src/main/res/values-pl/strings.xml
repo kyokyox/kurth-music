@@ -1675,4 +1675,5 @@
     <string name="app_style_subtitle">Pixel wyłącza rozmycie i szkło.</string>
     <string name="style_apple">Apple</string>
     <string name="style_pixel">Pixel</string>
+    <string name="tile_mini_player">Mini player</string>
 </resources>

@@ -1633,4 +1633,5 @@
     <string name="app_style_subtitle">פיקסל מכבה טשטוש וזכוכית.</string>
     <string name="style_apple">Apple</string>
     <string name="style_pixel">Pixel</string>
+    <string name="tile_mini_player">Mini player</string>
 </resources>
