@@ -1,8 +1,8 @@
 name: Android Release APK
 
 on:
-  push:
-    branches: [main]
+  # Manual only: needs the release keystore secrets (KEYSTORE_BASE64,
+  # KEYSTORE_PASSWORD, KEY_ALIAS, KEY_PASSWORD) to be set in the repo.
   workflow_dispatch:
 
 jobs:
