@@ -1634,4 +1634,15 @@
     <string name="style_apple">Apple</string>
     <string name="style_pixel">Pixel</string>
     <string name="tile_mini_player">Mini player</string>
+    <string name="island_title">Dynamic Island</string>
+    <string name="island_subtitle">A floating pill over other apps with the song, lyrics and controls.</string>
+    <string name="mini_player_title">Floating mini player</string>
+    <string name="mini_player_subtitle">A small draggable player over other apps. Also on the Quick Settings tile.</string>
+    <string name="tile_add_title">Add Quick Settings tile</string>
+    <string name="tile_add_subtitle">Show or hide the mini player from the pull-down menu.</string>
+    <string name="island_lyrics">Lyrics in the island</string>
+    <string name="island_look">Island look</string>
+    <string name="island_angle">Gradient angle</string>
+    <string name="island_top">Distance from top</string>
+    <string name="island_width">Width</string>
 </resources>

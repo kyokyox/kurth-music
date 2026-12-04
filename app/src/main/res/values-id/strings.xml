@@ -1595,4 +1595,15 @@
     <string name="style_apple">Apple</string>
     <string name="style_pixel">Pixel</string>
     <string name="tile_mini_player">Mini player</string>
+    <string name="island_title">Dynamic Island</string>
+    <string name="island_subtitle">Pil melayang di atas aplikasi lain berisi lagu, lirik, dan kontrol.</string>
+    <string name="mini_player_title">Mini player melayang</string>
+    <string name="mini_player_subtitle">Pemutar kecil yang bisa digeser di atas aplikasi lain. Juga ada di tombol Quick Settings.</string>
+    <string name="tile_add_title">Tambah tombol Quick Settings</string>
+    <string name="tile_add_subtitle">Tampilkan atau sembunyikan mini player dari menu tarik-turun.</string>
+    <string name="island_lyrics">Lirik di island</string>
+    <string name="island_look">Tampilan island</string>
+    <string name="island_angle">Sudut gradasi</string>
+    <string name="island_top">Jarak dari atas</string>
+    <string name="island_width">Lebar</string>
 </resources>

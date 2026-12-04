@@ -1150,6 +1150,101 @@ fun SettingsScreen(
                     modifier = Modifier.padding(start = ROW_INSET, end = ROW_INSET, bottom = 14.dp),
                 )
             }
+            val islandTitle = stringResource(R.string.island_title)
+            val islandOn by com.music.bitchord.overlay.OverlayPrefs.islandEnabled.collectAsStateWithLifecycle()
+            val miniOn by com.music.bitchord.overlay.OverlayPrefs.miniVisible.collectAsStateWithLifecycle()
+            val islandLyrics by com.music.bitchord.overlay.OverlayPrefs.showLyrics.collectAsStateWithLifecycle()
+            val islandAngle by com.music.bitchord.overlay.OverlayPrefs.angle.collectAsStateWithLifecycle()
+            val islandTop by com.music.bitchord.overlay.OverlayPrefs.topOffsetDp.collectAsStateWithLifecycle()
+            val islandWidth by com.music.bitchord.overlay.OverlayPrefs.widthPercent.collectAsStateWithLifecycle()
+            com.music.bitchord.overlay.OverlayPrefs.init(context)
+            row(islandTitle, "dynamic island", "floating", "overlay", "pill") {
+                SettingsRow(
+                    icon = Icons.Rounded.Palette,
+                    title = islandTitle,
+                    subtitle = stringResource(R.string.island_subtitle),
+                    trailing = {
+                        IosSwitch(
+                            checked = islandOn,
+                            onCheckedChange = { on ->
+                                if (on && !com.music.bitchord.overlay.canDrawOverlays(context)) {
+                                    com.music.bitchord.overlay.requestOverlayPermission(context)
+                                } else {
+                                    com.music.bitchord.overlay.OverlayPrefs.setIslandEnabled(on)
+                                }
+                            },
+                        )
+                    },
+                )
+            }
+            val miniTitle = stringResource(R.string.mini_player_title)
+            row(miniTitle, "mini player", "floating", "overlay", "tile") {
+                SettingsRow(
+                    icon = Icons.Rounded.Palette,
+                    title = miniTitle,
+                    subtitle = stringResource(R.string.mini_player_subtitle),
+                    trailing = {
+                        IosSwitch(
+                            checked = miniOn,
+                            onCheckedChange = { on ->
+                                if (on && !com.music.bitchord.overlay.canDrawOverlays(context)) {
+                                    com.music.bitchord.overlay.requestOverlayPermission(context)
+                                } else {
+                                    com.music.bitchord.overlay.OverlayPrefs.setMiniVisible(on)
+                                }
+                            },
+                        )
+                    },
+                )
+            }
+            val tileTitle = stringResource(R.string.tile_add_title)
+            row(tileTitle, "quick settings", "tile") {
+                SettingsRow(
+                    icon = Icons.Rounded.Palette,
+                    title = tileTitle,
+                    subtitle = stringResource(R.string.tile_add_subtitle),
+                    onClick = { com.music.bitchord.overlay.requestAddTile(context) },
+                )
+            }
+            val islandLyricsTitle = stringResource(R.string.island_lyrics)
+            row(islandLyricsTitle, "island", "lyrics") {
+                SettingsRow(
+                    icon = Icons.Rounded.Palette,
+                    title = islandLyricsTitle,
+                    trailing = {
+                        IosSwitch(
+                            checked = islandLyrics,
+                            onCheckedChange = com.music.bitchord.overlay.OverlayPrefs::setShowLyrics,
+                        )
+                    },
+                    onClick = { com.music.bitchord.overlay.OverlayPrefs.setShowLyrics(!islandLyrics) },
+                )
+            }
+            val islandLookTitle = stringResource(R.string.island_look)
+            row(islandLookTitle, "island", "color", "gradient", "angle", "width", "position") {
+                SettingsRow(icon = Icons.Rounded.Palette, title = islandLookTitle)
+                com.music.bitchord.overlay.OverlayColorPresets(
+                    modifier = Modifier.padding(start = ROW_INSET, end = ROW_INSET, bottom = 8.dp),
+                )
+                com.music.bitchord.overlay.OverlaySliderRow(
+                    label = stringResource(R.string.island_angle),
+                    value = islandAngle, range = 0..360,
+                    onChange = com.music.bitchord.overlay.OverlayPrefs::setAngle,
+                    modifier = Modifier.padding(start = ROW_INSET, end = ROW_INSET),
+                )
+                com.music.bitchord.overlay.OverlaySliderRow(
+                    label = stringResource(R.string.island_top),
+                    value = islandTop, range = 0..120,
+                    onChange = com.music.bitchord.overlay.OverlayPrefs::setTopOffsetDp,
+                    modifier = Modifier.padding(start = ROW_INSET, end = ROW_INSET),
+                )
+                com.music.bitchord.overlay.OverlaySliderRow(
+                    label = stringResource(R.string.island_width),
+                    value = islandWidth, range = 70..130,
+                    onChange = com.music.bitchord.overlay.OverlayPrefs::setWidthPercent,
+                    modifier = Modifier.padding(start = ROW_INSET, end = ROW_INSET, bottom = 10.dp),
+                )
+            }
             val fontTitle = stringResource(R.string.font)
             row(fontTitle, "typeface", "sf pro", "legacy") {
                 SettingsRow(
